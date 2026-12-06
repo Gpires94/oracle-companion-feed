@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle Companion — v0.7.0</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #171a1f; color: #e8eaed; font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 38rem; padding: 2rem; }
+  h1 { font-size: 1.3rem; margin: 0 0 0.25rem; }
+  .tag { color: #8ab4f8; font-weight: 700; }
+  .notas { white-space: pre-wrap; margin: 1.5rem 0; }
+  .privado { border-top: 1px solid #2b2f36; padding-top: 1rem; color: #b7bcc4; font-size: 0.95rem; }
+  a { color: #8ab4f8; }
+</style>
+</head>
+<body>
+<main>
+<h1>Oracle Companion — <span class="tag">v0.7.0</span></h1>
+<p>Ha uma versao nova.</p>
+<div class="notas">Instaladores do **oracle-companion** para Windows, construídos pelo CI a partir do tag deste
+release. É o companheiro que alimenta o pipeline Oracle: captura os 4 ecrãs de estatísticas e
+entrega-os (ver o README do repositório).
+
+## O que a 0.7.0 traz
+
+A 0.7.0 é a versão do **arranque**: a app passa a exigir **conta e fonte provadas antes de existir** — o
+portão de entrada desenhado em `docs/UX-JORNADAS.md` (v4). Quem abre a app vê-a em **inglês** (a língua de
+origem) e o login de Discord que se fecha sozinho. As notas da 0.6.0 continuam no release `v0.6.0`.
+
+**A porta.** Sem sessão utilizável, a app já não monta a moldura: abre **só** um ecrã de entrada com um
+único botão — `sign in with Discord` — e a nota de quem já tem conta (`Already registered? just sign
+in`). A conta deixou de ser um extra que desbloqueia o envio: é a condição de a app existir. Com sessão
+mas sem **perfil no Oracle**, a porta pede o acesso (`request access · sign in with another account ·
+sign out`) em vez de abrir o shell; uma falha de rede a ler a sessão tem o caminho próprio (`try again ·
+check the connection`), sem captura degradada. O `sign out` volta à porta, com o pack em disco por
+retomar no arranque seguinte.
+
+**A fonte, antes de entrar.** Depois de entrar, a app exige **uma leitura que respondeu nesta execução** —
+um adapter guardado na config já não chega. A jornada da fonte pergunta as quatro origens por ordem
+(`PS5 + capture card`, `PS5 + Chiaki`, `PC + OBS`, `PC + janela`), mostra o frame lido com a resolução,
+a hora e os separadores reconhecidos, e só deixa continuar depois de uma leitura com sucesso. A falha diz
+a causa e a acção por causa (Chiaki fechado, HDCP, OBS mudo, card desligado, janela sem fragmento), com o
+link para o tutorial.
+
+**O tutorial do ecrã.** Uma página nova — `Set up the screen` — com o diagrama 1920×1080/16:9, a faixa
+dos separadores marcada e a lista do que confere (escala a 100 %, sem barras pretas, janela à frente).
+Abre-se da jornada da fonte e também quando uma captura sai com dimensões fora de 16:9; voltar devolve
+ao sítio de onde se veio.
+
+**Today.** A legenda `expected: Summary · Shots · Passes · Defence` está sempre visível (a 0/4, 2/4 e 4/4)
+e cada cartão mostra o que a leitura reconheceu — `read: &lt;nome&gt;` ou `read: —` — em vez de um rótulo de
+categoria. Duas leituras iguais acendem um aviso e **bloqueiam** o envio, mesmo a 4/4.
+
+**O envio e o lado.** A 4/4 o lado chega **proposto pela leitura** e pede um clique de confirmação; até
+lá o envio fica desactivado, com o motivo ao lado. Com o envio automático ligado, confirmar o lado envia
+logo, sem caixa; com ele desligado, a caixa de confirmação abre com o lado **já confirmado** (sem escolha
+lá dentro) e o `Enter` confirma, o `Escape` cancela.
+
+**A app em inglês.** O inglês passa a ser a **língua de origem** da app (a copy e os nomes internos); o
+português continua disponível como tradução completa. É a primeira versão em que a app arranca em inglês.
+
+**O login fecha-se sozinho.** Depois de entrares com o Discord, a janela do browser que se abriu fecha-se
+sozinha e a app retoma — o regresso deixou de ficar preso numa janela que não fechava.
+
+## O que está aqui
+
+| ficheiro | instalação |
+|---|---|
+| `oracle-companion_&lt;versão&gt;_x64_en-US.msi` | por máquina (`ALLUSERS=1`) — **pede administrador** |
+| `oracle-companion_&lt;versão&gt;_x64-setup.exe` | por utilizador (`INSTALLMODE=currentUser`) — **sem UAC** |
+| `SHA256SUMS.txt` | SHA-256 dos dois instaladores |
+
+Precisa de Windows x64 (a app é Tauri e corre no WebView2). Os dois instaladores são o mesmo
+programa; o MSI é o que serve para uma máquina inteira.
+
+Estes três ficheiros são os do sítio dos testers: a **pasta partilhada** (Google Drive, «qualquer pessoa
+com o link», sem conta) em
+&lt;⟨link privado⟩&gt;. É esse link que os testers
+recebem — o release de um repositório privado não responde a quem não tem sessão. A pasta é substituída a
+cada versão, e o guia do tester (`docs/GUIA-DO-TESTER.md`) explica como conferir o `sha256` com o
+manifesto que vive ao lado dos instaladores.
+
+## Antes de instalar: não há publisher verificado
+
+Estes instaladores **não têm assinatura de código**. O Windows vai dizê-lo:
+
+- no UAC e em «Aplicações instaladas» o editor aparece como *Editor desconhecido*;
+- o **SmartScreen** avisa que este ficheiro não é descarregado com frequência.
+
+É esperado — é uma decisão do projecto (não há certificado nesta fase; ver `docs/SETUP.md`
+§«Assinatura de código») — e **não** quer dizer que o ficheiro esteja corrompido. O campo *publisher*
+do instalador diz `gpires94`: é um nome, não é um publisher verificado.
+
+## Verificar o que descarregaste
+
+PowerShell:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\oracle-companion_&lt;versão&gt;_x64-setup.exe
+```
+
+Bash (Git for Windows), numa pasta com os ficheiros e o manifesto:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+O valor tem de ser igual ao que está no fim destas notas. Se não for, o ficheiro não é o que este
+release publicou — não o instales e diz-nos.
+
+## Este build
+
+- versão: `0.7.0`
+- commit: `⟨hash⟩` (tag `v0.7.0`)
+- run do CI: https://github.com/Gpires94/oracle-companion/actions/runs/46525309969
+
+SHA-256 dos ficheiros deste release (o mesmo que vai no `SHA256SUMS.txt`):
+
+```
+⟨hash⟩  oracle-companion_0.7.0_x64-setup.exe
+⟨hash⟩  oracle-companion_0.7.0_x64_en-US.msi
+```</div>
+<p class="privado">Os instaladores sao partilhados em privado durante a beta — pede o endereco ao dono.</p>
+<p><a href="https://github.com/Gpires94/oracle-companion">repositorio</a></p>
+</main>
+</body>
+</html>
