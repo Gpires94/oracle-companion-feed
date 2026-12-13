@@ -70,6 +70,12 @@ cinco vulnerabilidades que a árvore trazia foram corrigidas.
 Precisa de Windows x64 (a app é Tauri e corre no WebView2). Os dois instaladores são o mesmo
 programa; o MSI é o que serve para uma máquina inteira.
 
+**O instalador ficou ~58× mais leve.** Até à 0.7.15 vinha embrulhado o runtime **completo** do WebView2
+(≈275 MB dos 287 MB do ficheiro). A 0.8.0 sai com **4,98 MB** e traz o *bootstrapper*: se a máquina ainda não tiver o
+WebView2, ele é descarregado uma vez durante a instalação — **é o único momento em que a instalação
+precisa de internet**. Windows 11 já o traz de origem, e o Windows 10 tem-no desde o Edge de 2021, pelo
+que na prática quase nenhuma máquina descarrega nada.
+
 Estes três ficheiros são os do sítio dos testers: a **pasta partilhada** (Google Drive, «qualquer pessoa
 com o link», sem conta) em
 &lt;⟨link privado⟩&gt;. É esse link que os testers
@@ -109,7 +115,7 @@ release publicou — não o instales e diz-nos.
 
 - versão: `0.8.0`
 - commit: `⟨hash⟩` (tag `v0.8.0`)
-- run do CI: https://github.com/Gpires94/oracle-companion/actions/runs/49137346161
+- run do CI: https://github.com/Gpires94/oracle-companion/actions/runs/49145466694
 
 SHA-256 dos ficheiros deste release (o mesmo que vai no `SHA256SUMS.txt`):
 
