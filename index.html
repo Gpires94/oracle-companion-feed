@@ -23,46 +23,41 @@
 release. É o companheiro que alimenta o pipeline Oracle: captura os 4 ecrãs de estatísticas e
 entrega-os (ver o README do repositório).
 
-## O que a 0.7.0 traz
+## O que a 0.8.0 traz
 
-A 0.7.0 é a versão do **arranque**: a app passa a exigir **conta e fonte provadas antes de existir** — o
-portão de entrada desenhado em `docs/UX-JORNADAS.md` (v4). Quem abre a app vê-a em **inglês** (a língua de
-origem) e o login de Discord que se fecha sozinho. As notas da 0.6.0 continuam no release `v0.6.0`.
+A 0.8.0 é a versão dos **ecrãs**. As três páginas foram redesenhadas para dizerem o que fazer antes do
+que está a acontecer, e a moldura passou a portar-se como uma janela de desktop a sério. Nada do que a
+0.7.0 fechou foi desfeito: a porta de entrada e a fonte provada continuam a ser o caminho. As notas da
+0.7.0 continuam no release `v0.7.0`.
 
-**A porta.** Sem sessão utilizável, a app já não monta a moldura: abre **só** um ecrã de entrada com um
-único botão — `sign in with Discord` — e a nota de quem já tem conta (`Already registered? just sign
-in`). A conta deixou de ser um extra que desbloqueia o envio: é a condição de a app existir. Com sessão
-mas sem **perfil no Oracle**, a porta pede o acesso (`request access · sign in with another account ·
-sign out`) em vez de abrir o shell; uma falha de rede a ler a sessão tem o caminho próprio (`try again ·
-check the connection`), sem captura degradada. O `sign out` volta à porta, com o pack em disco por
-retomar no arranque seguinte.
+**Hoje.** O palco passou a editorial. Um cartão vazio diz o passo que falta, o próximo destaca-se e o
+que acabou de nascer pulsa; a frase do que falta capturar desceu para a segunda linha da faixa, e o
+botão de captura perdeu a tecla fundida e o rodapé as duplicações.
 
-**A fonte, antes de entrar.** Depois de entrar, a app exige **uma leitura que respondeu nesta execução** —
-um adapter guardado na config já não chega. A jornada da fonte pergunta as quatro origens por ordem
-(`PS5 + capture card`, `PS5 + Chiaki`, `PC + OBS`, `PC + janela`), mostra o frame lido com a resolução,
-a hora e os separadores reconhecidos, e só deixa continuar depois de uma leitura com sucesso. A falha diz
-a causa e a acção por causa (Chiaki fechado, HDCP, OBS mudo, card desligado, janela sem fragmento), com o
-link para o tutorial.
+**Jogos.** A lista e a faixa seguem agora a web app do Oracle. A fila só mostra pendentes (o «0 · 0» saiu
+da página), os avisos de arquivo e do pack ficaram fora do grupo, e o resumo do pacote aparece no modal
+com o selo de resultado (W/D/L). A faixa de progressão foi apagada: mostrava um número que já não vinha
+de lado nenhum.
 
-**O tutorial do ecrã.** Uma página nova — `Set up the screen` — com o diagrama 1920×1080/16:9, a faixa
-dos separadores marcada e a lista do que confere (escala a 100 %, sem barras pretas, janela à frente).
-Abre-se da jornada da fonte e também quando uma captura sai com dimensões fora de 16:9; voltar devolve
-ao sítio de onde se veio.
+**Definições.** Deixaram de ser um acordeão: são **páginas** com três abas — `Captura`, `Automação e
+ficheiros`, `Registo` — e o ambiente passou a viver no topo, onde se vê. O bloco de conta e ambiente que
+existia à parte saiu com elas: o que ele fazia vive agora no ecrã onde é escolhido.
 
-**Today.** A legenda `expected: Summary · Shots · Passes · Defence` está sempre visível (a 0/4, 2/4 e 4/4)
-e cada cartão mostra o que a leitura reconheceu — `read: &lt;nome&gt;` ou `read: —` — em vez de um rótulo de
-categoria. Duas leituras iguais acendem um aviso e **bloqueiam** o envio, mesmo a 4/4.
+**A sessão, na barra.** Com conta dentro, a barra mostra o avatar e a equipa do jogador, ao lado do
+ambiente.
 
-**O envio e o lado.** A 4/4 o lado chega **proposto pela leitura** e pede um clique de confirmação; até
-lá o envio fica desactivado, com o motivo ao lado. Com o envio automático ligado, confirmar o lado envia
-logo, sem caixa; com ele desligado, a caixa de confirmação abre com o lado **já confirmado** (sem escolha
-lá dentro) e o `Enter` confirma, o `Escape` cancela.
+**A captura inspecciona-se.** Clicar num ecrã abre o modal de inspecção, com o foco preso e o erro
+traduzido. A recuperação do pack depois de uma queda passou a ser um ecrã próprio, com as quatro marcas
+do funil (fonte detectada → pack completo → enviado → arquivado), e o pulso de 600 ms do cartão novo sai
+sempre, mesmo que os slots mudem a meio.
 
-**A app em inglês.** O inglês passa a ser a **língua de origem** da app (a copy e os nomes internos); o
-português continua disponível como tradução completa. É a primeira versão em que a app arranca em inglês.
+**A janela.** Tamanho e maximizado são lembrados entre arranques, e o arranque é 1280×800 maximizado. O
+Vite passou a ligar a `127.0.0.1`: a janela deixou de abrir vazia depois de um `tauri dev`.
 
-**O login fecha-se sozinho.** Depois de entrares com o Discord, a janela do browser que se abriu fecha-se
-sozinha e a app retoma — o regresso deixou de ficar preso numa janela que não fechava.
+**Endurecimento (não se vê, mas conta).** A CSP ganhou `object-src`, `base-uri` e `frame-ancestors`
+fechados; as dependências passaram a ser auditadas todas as semanas (`cargo audit` e `npm audit`), e as
+cinco vulnerabilidades que a árvore trazia foram corrigidas.
+
 
 ## O que está aqui
 
@@ -114,7 +109,7 @@ release publicou — não o instales e diz-nos.
 
 - versão: `0.8.0`
 - commit: `⟨hash⟩` (tag `v0.8.0`)
-- run do CI: https://github.com/Gpires94/oracle-companion/actions/runs/49109781356
+- run do CI: https://github.com/Gpires94/oracle-companion/actions/runs/49137346161
 
 SHA-256 dos ficheiros deste release (o mesmo que vai no `SHA256SUMS.txt`):
 
