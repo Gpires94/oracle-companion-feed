@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oracle Companion — v0.9.1</title>
+<title>Oracle Companion — v0.10.0</title>
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #171a1f; color: #e8eaed; font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
@@ -17,37 +17,37 @@
 </head>
 <body>
 <main>
-<h1>Oracle Companion — <span class="tag">v0.9.1</span></h1>
+<h1>Oracle Companion — <span class="tag">v0.10.0</span></h1>
 <p>Ha uma versao nova.</p>
 <div class="notas">Instaladores do **oracle-companion** para Windows, construídos pelo CI a partir do tag deste
 release. É o companheiro que alimenta o pipeline Oracle: captura os 4 ecrãs de estatísticas e
 entrega-os (ver o README do repositório).
 
-## O que a 0.9.1 traz
+## O que a 0.10.0 traz
 
-A 0.9.1 junta o que a 0.9.0 trazia e corrige o aviso de versão nova.
+**A app passa a ser o my11 Companion.** Novo nome, logo oficial do my11 e o look and feel dele: a
+fonte Archivo, os tokens do my11 (o tema principal claro e o alternativo escuro, seguindo o tema do
+Windows) e as formas lisas com o corte de 45° nos botões principais. Sai o ouro e o vidro do Oracle.
 
-**Os jogos abrem no Oracle.** O instalador leva o endereço da web app assado por ambiente:
-produção em `oracle.axxe.gg`, staging em `oracle-tst.netlify.app`. Clicar num jogo na lista abre-o no
-navegador, na conta certa. Até à 0.9.0 o endereço não ia no build de produção e o clique ficava na
-gaveta da app.
+**Os jogos abrem no Oracle.** O instalador leva o endereço da web app assado por ambiente: produção
+em `oracle.axxe.gg`, staging em `oracle-tst.netlify.app`. Clicar num jogo na lista abre-o no
+navegador, na conta certa.
 
-**O ambiente troca-se na barra do topo.** O instalador leva também a configuração de staging. Quem
-é administrador vê o botão para alternar entre produção e staging; quem não é continua a ver apenas
-o ambiente em uso. Um perfil novo nasce em produção.
+**O ambiente troca-se na barra do topo.** Quem é administrador alterna entre produção e staging;
+quem não é continua a ver apenas o ambiente em uso. Um perfil novo nasce em produção.
 
-**O aviso de actualização volta a aparecer.** A política de segurança do WebView (CSP) não listava o
-endereço público do feed de versões: o pedido era recusado em todos os arranques e a app nunca
-mostrava o botão «Instalar e reiniciar». Passou a estar na lista. Quem está na 0.8.0 ou na 0.9.0
-instala esta versão a partir do Drive uma vez; daqui em diante a app actualiza-se a si própria, a
-pedido.
+**O aviso de actualização funciona.** A política de segurança do WebView passou a incluir o feed
+público das versões; a app mostra a versão nova e instala com o botão «Instalar e reiniciar».
+
+**Quem tem a 0.9.1 instala esta uma vez a partir do Drive** (o nome do executável e a pasta de
+instalação mudaram com a marca); daqui em diante as actualizações voltam a ser dentro da app.
 
 ## O que está aqui
 
 | ficheiro | instalação |
 |---|---|
-| `oracle-companion_&lt;versão&gt;_x64_en-US.msi` | por máquina (`ALLUSERS=1`) — **pede administrador** |
-| `oracle-companion_&lt;versão&gt;_x64-setup.exe` | por utilizador (`INSTALLMODE=currentUser`) — **sem UAC** |
+| `my11-companion_&lt;versão&gt;_x64_en-US.msi` | por máquina (`ALLUSERS=1`) — **pede administrador** |
+| `my11-companion_&lt;versão&gt;_x64-setup.exe` | por utilizador (`INSTALLMODE=currentUser`) — **sem UAC** |
 | `SHA256SUMS.txt` | SHA-256 dos dois instaladores |
 
 Precisa de Windows x64 (a app é Tauri e corre no WebView2). Os dois instaladores são o mesmo
@@ -82,7 +82,7 @@ do instalador diz `gpires94`: é um nome, não é um publisher verificado.
 PowerShell:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\oracle-companion_&lt;versão&gt;_x64-setup.exe
+Get-FileHash -Algorithm SHA256 .\my11-companion_&lt;versão&gt;_x64-setup.exe
 ```
 
 Bash (Git for Windows), numa pasta com os ficheiros e o manifesto:
@@ -95,18 +95,18 @@ O valor tem de ser igual ao que está no fim destas notas. Se não for, o fichei
 release publicou — não o instales e diz-nos.
 ## Este build
 
-- versão: `0.9.1`
-- commit: `⟨hash⟩` (tag `v0.9.1`)
-- run do CI: https://github.com/Gpires94/oracle-companion/actions/runs/50606668822
+- versão: `0.10.0`
+- commit: `⟨hash⟩` (tag `v0.10.0`)
+- run do CI: https://github.com/Gpires94/my11-companion/actions/runs/50642591405
 
 SHA-256 dos ficheiros deste release (o mesmo que vai no `SHA256SUMS.txt`):
 
 ```
-⟨hash⟩  oracle-companion_0.9.1_x64-setup.exe
-⟨hash⟩  oracle-companion_0.9.1_x64_en-US.msi
+⟨hash⟩  my11-companion_0.10.0_x64-setup.exe
+⟨hash⟩  my11-companion_0.10.0_x64_en-US.msi
 ```</div>
 <p class="privado">Os instaladores sao partilhados em privado durante a beta — pede o endereco ao dono.</p>
-<p><a href="https://github.com/Gpires94/oracle-companion">repositorio</a></p>
+<p><a href="https://github.com/Gpires94/my11-companion">repositorio</a></p>
 </main>
 </body>
 </html>
