@@ -1,11 +1,11 @@
 {
-  "version": "0.9.0",
-  "notes": "## O que a 0.9.0 traz\n\n**Os jogos abrem no Oracle.** O instalador passa a levar o endereço da web app assado por ambiente:\nprodução em `oracle.axxe.gg`, staging em `oracle-tst.netlify.app`. Clicar num jogo\nna lista abre-o no navegador, na conta certa. Até aqui o endereço não ia no build de produção e o\nclique ficava na gaveta da app.\n\n**O ambiente troca-se na barra do topo.** O instalador leva também a configuração de staging. Quem\né administrador vê o botão para alternar entre produção e staging; quem não é continua a ver apenas\no ambiente em uso. Um perfil novo nasce em produção.\n\n**Actualização dentro da app.** Quem já tem a 0.8.0 recebe o aviso desta versão no arranque\nseguinte e instala-a com o botão «Instalar e reiniciar»; não precisa de descarregar o instalador\noutra vez.",
-  "pub_date": "2026-12-20T08:29:36Z",
+  "version": "0.9.1",
+  "notes": "## O que a 0.9.1 traz\n\nA 0.9.1 junta o que a 0.9.0 trazia e corrige o aviso de versão nova.\n\n**Os jogos abrem no Oracle.** O instalador leva o endereço da web app assado por ambiente:\nprodução em `oracle.axxe.gg`, staging em `oracle-tst.netlify.app`. Clicar num jogo na lista abre-o no\nnavegador, na conta certa. Até à 0.9.0 o endereço não ia no build de produção e o clique ficava na\ngaveta da app.\n\n**O ambiente troca-se na barra do topo.** O instalador leva também a configuração de staging. Quem\né administrador vê o botão para alternar entre produção e staging; quem não é continua a ver apenas\no ambiente em uso. Um perfil novo nasce em produção.\n\n**O aviso de actualização volta a aparecer.** A política de segurança do WebView (CSP) não listava o\nendereço público do feed de versões: o pedido era recusado em todos os arranques e a app nunca\nmostrava o botão «Instalar e reiniciar». Passou a estar na lista. Quem está na 0.8.0 ou na 0.9.0\ninstala esta versão a partir do Drive uma vez; daqui em diante a app actualiza-se a si própria, a\npedido.",
+  "pub_date": "2026-12-20T09:22:58Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUbUFLdTlvd1R0ZWp1Snlac1htOGhpblpjT3NaRW8rYVpYWVJ0Ukx2TGlVRko4aGNDTy93WGJBRWZ0SkFOTEJvVFlFOC9HTFE0ZmFSM1J5RGZLdWdUMDlSdGFWY1g0RVFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzU1MzY5CWZpbGU6b3JhY2xlLWNvbXBhbmlvbl8wLjkuMF94NjQtc2V0dXAuZXhlCno4WjNmNE5MNDlwWHNDbjNkMkw2THdoVHA1cURac0kxY0p4NGxoWGx1NjlhNHJSKzFja09UR1V0bmttckNlbncrVExIMWxBU1NjNzZBWVR5R280T0NRPT0K",
-      "url": "https://github.com/Gpires94/oracle-companion-feed/releases/download/v0.9.0/oracle-companion_0.9.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUbUFLdTlvd1R0ZXJVTXN3cHVEM2p0TlJXSGNOZ0Rpa1VHU2J5dnk5WjBHSEJJbno0d1BjeURkVzBOQldMa2IrYlo4WDM2aGZPQkZzUDNPRzk3dlRQRXJrQXU2RnNFQXdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzU4NTcxCWZpbGU6b3JhY2xlLWNvbXBhbmlvbl8wLjkuMV94NjQtc2V0dXAuZXhlCk4zNEk1ejQyam5COEd3NEZhc0JPcDFWTisrSEs2RlBwNnZydG0xeU50eE04cElYTW9vdFY0NTlDR3BkcTlYMVYzUzBtcTNCV3JBdHRadnFGY3BKV0N3PT0K",
+      "url": "https://github.com/Gpires94/oracle-companion-feed/releases/download/v0.9.1/oracle-companion_0.9.1_x64-setup.exe"
     }
   }
 }
