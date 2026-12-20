@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oracle Companion — v0.8.0</title>
+<title>Oracle Companion — v0.9.0</title>
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #171a1f; color: #e8eaed; font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
@@ -17,47 +17,26 @@
 </head>
 <body>
 <main>
-<h1>Oracle Companion — <span class="tag">v0.8.0</span></h1>
+<h1>Oracle Companion — <span class="tag">v0.9.0</span></h1>
 <p>Ha uma versao nova.</p>
 <div class="notas">Instaladores do **oracle-companion** para Windows, construídos pelo CI a partir do tag deste
 release. É o companheiro que alimenta o pipeline Oracle: captura os 4 ecrãs de estatísticas e
 entrega-os (ver o README do repositório).
 
-## O que a 0.8.0 traz
+## O que a 0.9.0 traz
 
-A 0.8.0 é a versão dos **ecrãs**. As três páginas foram redesenhadas para dizerem o que fazer antes do
-que está a acontecer, e a moldura passou a portar-se como uma janela de desktop a sério. Nada do que a
-0.7.0 fechou foi desfeito: a porta de entrada e a fonte provada continuam a ser o caminho. As notas da
-0.7.0 continuam no release `v0.7.0`.
+**Os jogos abrem no Oracle.** O instalador passa a levar o endereço da web app assado por ambiente:
+produção em `oracle.axxe.gg`, staging em `oracle-tst.netlify.app`. Clicar num jogo
+na lista abre-o no navegador, na conta certa. Até aqui o endereço não ia no build de produção e o
+clique ficava na gaveta da app.
 
-**Hoje.** O palco passou a editorial. Um cartão vazio diz o passo que falta, o próximo destaca-se e o
-que acabou de nascer pulsa; a frase do que falta capturar desceu para a segunda linha da faixa, e o
-botão de captura perdeu a tecla fundida e o rodapé as duplicações.
+**O ambiente troca-se na barra do topo.** O instalador leva também a configuração de staging. Quem
+é administrador vê o botão para alternar entre produção e staging; quem não é continua a ver apenas
+o ambiente em uso. Um perfil novo nasce em produção.
 
-**Jogos.** A lista e a faixa seguem agora a web app do Oracle. A fila só mostra pendentes (o «0 · 0» saiu
-da página), os avisos de arquivo e do pack ficaram fora do grupo, e o resumo do pacote aparece no modal
-com o selo de resultado (W/D/L). A faixa de progressão foi apagada: mostrava um número que já não vinha
-de lado nenhum.
-
-**Definições.** Deixaram de ser um acordeão: são **páginas** com três abas — `Captura`, `Automação e
-ficheiros`, `Registo` — e o ambiente passou a viver no topo, onde se vê. O bloco de conta e ambiente que
-existia à parte saiu com elas: o que ele fazia vive agora no ecrã onde é escolhido.
-
-**A sessão, na barra.** Com conta dentro, a barra mostra o avatar e a equipa do jogador, ao lado do
-ambiente.
-
-**A captura inspecciona-se.** Clicar num ecrã abre o modal de inspecção, com o foco preso e o erro
-traduzido. A recuperação do pack depois de uma queda passou a ser um ecrã próprio, com as quatro marcas
-do funil (fonte detectada → pack completo → enviado → arquivado), e o pulso de 600 ms do cartão novo sai
-sempre, mesmo que os slots mudem a meio.
-
-**A janela.** Tamanho e maximizado são lembrados entre arranques, e o arranque é 1280×800 maximizado. O
-Vite passou a ligar a `127.0.0.1`: a janela deixou de abrir vazia depois de um `tauri dev`.
-
-**Endurecimento (não se vê, mas conta).** A CSP ganhou `object-src`, `base-uri` e `frame-ancestors`
-fechados; as dependências passaram a ser auditadas todas as semanas (`cargo audit` e `npm audit`), e as
-cinco vulnerabilidades que a árvore trazia foram corrigidas.
-
+**Actualização dentro da app.** Quem já tem a 0.8.0 recebe o aviso desta versão no arranque
+seguinte e instala-a com o botão «Instalar e reiniciar»; não precisa de descarregar o instalador
+outra vez.
 
 ## O que está aqui
 
@@ -110,18 +89,17 @@ sha256sum -c SHA256SUMS.txt
 
 O valor tem de ser igual ao que está no fim destas notas. Se não for, o ficheiro não é o que este
 release publicou — não o instales e diz-nos.
-
 ## Este build
 
-- versão: `0.8.0`
-- commit: `⟨hash⟩` (tag `v0.8.0`)
-- run do CI: https://github.com/Gpires94/oracle-companion/actions/runs/49171428798
+- versão: `0.9.0`
+- commit: `⟨hash⟩` (tag `v0.9.0`)
+- run do CI: https://github.com/Gpires94/oracle-companion/actions/runs/50601700258
 
 SHA-256 dos ficheiros deste release (o mesmo que vai no `SHA256SUMS.txt`):
 
 ```
-⟨hash⟩  oracle-companion_0.8.0_x64-setup.exe
-⟨hash⟩  oracle-companion_0.8.0_x64_en-US.msi
+⟨hash⟩  oracle-companion_0.9.0_x64-setup.exe
+⟨hash⟩  oracle-companion_0.9.0_x64_en-US.msi
 ```</div>
 <p class="privado">Os instaladores sao partilhados em privado durante a beta — pede o endereco ao dono.</p>
 <p><a href="https://github.com/Gpires94/oracle-companion">repositorio</a></p>
