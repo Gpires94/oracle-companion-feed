@@ -1,11 +1,11 @@
 {
-  "version": "0.8.0",
-  "notes": "## O que a 0.8.0 traz\n\nA 0.8.0 é a versão dos **ecrãs**. As três páginas foram redesenhadas para dizerem o que fazer antes do\nque está a acontecer, e a moldura passou a portar-se como uma janela de desktop a sério. Nada do que a\n0.7.0 fechou foi desfeito: a porta de entrada e a fonte provada continuam a ser o caminho. As notas da\n0.7.0 continuam no release `v0.7.0`.\n\n**Hoje.** O palco passou a editorial. Um cartão vazio diz o passo que falta, o próximo destaca-se e o\nque acabou de nascer pulsa; a frase do que falta capturar desceu para a segunda linha da faixa, e o\nbotão de captura perdeu a tecla fundida e o rodapé as duplicações.\n\n**Jogos.** A lista e a faixa seguem agora a web app do Oracle. A fila só mostra pendentes (o «0 · 0» saiu\nda página), os avisos de arquivo e do pack ficaram fora do grupo, e o resumo do pacote aparece no modal\ncom o selo de resultado (W/D/L). A faixa de progressão foi apagada: mostrava um número que já não vinha\nde lado nenhum.\n\n**Definições.** Deixaram de ser um acordeão: são **páginas** com três abas — `Captura`, `Automação e\nficheiros`, `Registo` — e o ambiente passou a viver no topo, onde se vê. O bloco de conta e ambiente que\n[…]",
-  "pub_date": "2026-12-13T22:23:20Z",
+  "version": "0.9.0",
+  "notes": "## O que a 0.9.0 traz\n\n**Os jogos abrem no Oracle.** O instalador passa a levar o endereço da web app assado por ambiente:\nprodução em `⟨link privado⟩ staging em `⟨link privado⟩ Clicar num jogo\nna lista abre-o no navegador, na conta certa. Até aqui o endereço não ia no build de produção e o\nclique ficava na gaveta da app.\n\n**O ambiente troca-se na barra do topo.** O instalador leva também a configuração de staging. Quem\né administrador vê o botão para alternar entre produção e staging; quem não é continua a ver apenas\no ambiente em uso. Um perfil novo nasce em produção.\n\n**Actualização dentro da app.** Quem já tem a 0.8.0 recebe o aviso desta versão no arranque\nseguinte e instala-a com o botão «Instalar e reiniciar»; não precisa de descarregar o instalador\noutra vez.",
+  "pub_date": "2026-12-20T08:22:10Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUbUFLdTlvd1R0ZXVMM2hqck9Ga20rWVpyZ0NlZEVTa0QzS3hMWi9XWTVLbHpGZElVMkVHUGZ3Ymt1ZGVSWGFoRytMVzhxbExpSkhrOUhYVHMzNkFmN1RJbzN1TEtGOHdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjAwNTkzCWZpbGU6b3JhY2xlLWNvbXBhbmlvbl8wLjguMF94NjQtc2V0dXAuZXhlCjFENGZ5QUJpMWhDWFkxVEZEQWFJTWRMNkxPQUE0N1dncUdqSFIyaGN2dXBtMDZzN1NXWFBmcW5jZXluMmM3bjVHUnFhQUNkenR6ZmluYW9NSzBWdkF3PT0K",
-      "url": "https://github.com/Gpires94/oracle-companion-feed/releases/download/v0.8.0/oracle-companion_0.8.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUbUFLdTlvd1R0ZWlsSWFrR0lLdWo5YlErb2dsa2lMVmkrUnVqYlI4SXljUGttdkhxYlgrUjlVdGNwdU9FVXVDUE15M3N1MStxY2d2UWE2YW5PMXVIZ1NpeENmUWtiT3dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzU0OTIzCWZpbGU6b3JhY2xlLWNvbXBhbmlvbl8wLjkuMF94NjQtc2V0dXAuZXhlCnZPek16V29wblFzV1BBYmZkaWNZYmk1SnNpanV0MWpVakQrditHbnozM3ZaWEtDendYZEVmcEhsRWJpQkJsZzFaSGVtR0dkQmUxZFhxSE5zdndTMUFnPT0K",
+      "url": "https://github.com/Gpires94/oracle-companion-feed/releases/download/v0.9.0/oracle-companion_0.9.0_x64-setup.exe"
     }
   }
 }
