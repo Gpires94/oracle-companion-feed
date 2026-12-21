@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oracle Companion — v0.11.0</title>
+<title>Oracle Companion — v0.11.1</title>
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #171a1f; color: #e8eaed; font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
@@ -17,34 +17,32 @@
 </head>
 <body>
 <main>
-<h1>Oracle Companion — <span class="tag">v0.11.0</span></h1>
+<h1>Oracle Companion — <span class="tag">v0.11.1</span></h1>
 <p>Ha uma versao nova.</p>
 <div class="notas">Instaladores do **oracle-companion** para Windows, construídos pelo CI a partir do tag deste
 release. É o companheiro que alimenta o pipeline Oracle: captura os 4 ecrãs de estatísticas e
 entrega-os (ver o README do repositório).
 
-## O que a 0.11.0 traz
+## O que a 0.11.1 traz
 
-**A camisola sincroniza com a conta.** A escolha feita na web my11 e na Companion fica guardada no
-perfil Discord; entrar noutra app ou PC traz a mesma camisola.
+**A captura automática deixa de encher a memória do webview.** O ciclo das fontes (janela, UVC e
+OBS) passou a correr em Rust: captura, comparação do quadro anterior, contraste, OCR, picos de
+luminância, classificação e as confirmações de «ecrã igual» ficam no Rust. O webview só recebe
+eventos pequenos — estado quando algo visível muda e «separador guardado» sem pixels — e só pede o
+PNG de um quadro quando o separador é confirmado e vai para o pack.
 
-**Todos os clubes, com logo.** O seletor de contexto lista todos os clubes do jogador (não só um)
-e mostra o logo de cada um; o envio usa o clube activo.
+**OBS também pelo loop em Rust.** Um cliente obs-websocket v5 mínimo (autenticação incluída) vive
+no binário; a captura da fonte OBS entra no mesmo caminho, sem a janela intermédia de PNG/base64 a
+travessar o IPC.
 
-**Barra my11 mais limpa.** A navegação perde os ícones, alinha com o conteúdo em qualquer largura,
-e a versão e o aviso legal da my11 passam para o rodapé.
+**A janela pode ser suspensa quando minimizada.** Saíram os flags do WebView2 que forçavam o
+renderer a continuar a correr em segundo plano: a vigia continua no Rust e os quadros confirmados
+esperam em fila até o webview os guardar.
 
-**Packs por enviar com saída.** «Abrir a pasta dos packs» tem resguardo e ícone; «Começar outro
-jogo» abre um pack novo sem apagar os pendentes (o pack fica guardado em Jogos).
-
-**Jogos e estados my11.** «Por rever» e «Fora de jogo» seguem a web my11, as pills de estado usam
-as cores do StatusTag da web e o Casa/Fora alinha com o detalhe.
-
-**Menos log na captura automática.** O aviso de tique lento deixou de escrever por segundo:
-primeiro logo, restantes em lotes de 5 min (eram 98% do log).
-
-**Actualização dentro da app.** Quem já tem a 0.10.0 recebe o aviso desta versão e instala com
-«Instalar e reiniciar».
+**Mais leve em repouso.** Um ecrã parado não gera eventos nem OCR repetido; o custo do tique parado
+medido em release é ~70 ms. O aviso de tiques lentos na captura automática deixa de escrever a cada
+segundo (o log agregado de 5 min da 0.11.0 aplica-se só ao caminho TypeScript, que fica para
+testes/browser).
 
 ## O que está aqui
 
@@ -100,15 +98,15 @@ release publicou — não o instales e diz-nos.
 
 ## Este build
 
-- versão: `0.11.0`
-- commit: `⟨hash⟩` (tag `v0.11.0`)
-- run do CI: https://github.com/Gpires94/my11-companion/actions/runs/50669987001
+- versão: `0.11.1`
+- commit: `⟨hash⟩` (tag `v0.11.1`)
+- run do CI: https://github.com/Gpires94/my11-companion/actions/runs/50785299537
 
 SHA-256 dos ficheiros deste release (o mesmo que vai no `SHA256SUMS.txt`):
 
 ```
-⟨hash⟩  my11-companion_0.11.0_x64-setup.exe
-⟨hash⟩  my11-companion_0.11.0_x64_en-US.msi
+⟨hash⟩  my11-companion_0.11.1_x64-setup.exe
+⟨hash⟩  my11-companion_0.11.1_x64_en-US.msi
 ```</div>
 <p class="privado">Os instaladores sao partilhados em privado durante a beta — pede o endereco ao dono.</p>
 <p><a href="https://github.com/Gpires94/my11-companion">repositorio</a></p>
