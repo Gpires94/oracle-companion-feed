@@ -1,11 +1,11 @@
 {
-  "version": "0.11.1",
-  "notes": "## O que a 0.11.1 traz\n\n**A captura automática deixa de encher a memória do webview.** O ciclo das fontes (janela, UVC e\nOBS) passou a correr em Rust: captura, comparação do quadro anterior, contraste, OCR, picos de\nluminância, classificação e as confirmações de «ecrã igual» ficam no Rust. O webview só recebe\neventos pequenos — estado quando algo visível muda e «separador guardado» sem pixels — e só pede o\nPNG de um quadro quando o separador é confirmado e vai para o pack.\n\n**OBS também pelo loop em Rust.** Um cliente obs-websocket v5 mínimo (autenticação incluída) vive\nno binário; a captura da fonte OBS entra no mesmo caminho, sem a janela intermédia de PNG/base64 a\ntravessar o IPC.\n\n**A janela pode ser suspensa quando minimizada.** Saíram os flags do WebView2 que forçavam o\nrenderer a continuar a correr em segundo plano: a vigia continua no Rust e os quadros confirmados\nesperam em fila até o webview os guardar.\n\n**Mais leve em repouso.** Um ecrã parado não gera eventos nem OCR repetido; o custo do tique parado\nmedido em release é ~70 ms. O aviso de tiques lentos na captura automática deixa de escrever a cada\n[…]",
-  "pub_date": "2026-12-21T11:02:10Z",
+  "version": "0.11.2",
+  "notes": "## O que a 0.11.2 traz\n\n**O aviso de actualização vê-se.** Quando há versão nova, o modal abre-se no arranque (podes dizer\n«Mais tarde»); o controlo no rodapé deixou de ser um ícone discreto e passou a uma pastilha\n«Actualização X disponível».\n\n**O modal só tem «Mais tarde» e «Instalar e reiniciar».** Saiu o botão «Descarregar» que abria a\npágina da release; a instalação é feita pela app e, se falhar, o mesmo botão tenta outra vez.\n\n**Texto do my11.** As notas do release deixam de falar em oracle-companion / pipeline Oracle.\n\n**Inclui a 0.11.1:** a captura automática passou a correr em Rust (fontes janela, UVC e OBS), sem\nPNG/base64 por tique no webview; a janela pode ser suspensa quando minimizada; ecrã parado não gera\neventos nem OCR repetido.",
+  "pub_date": "2026-12-21T12:34:53Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUbUFLdTlvd1R0ZWpucElOZWRLOSt1eGFDelpwK0trenl0N2doUWtxdmczUFlWY3JQbE1WZ3FPS3F2dVBxczBjWk1sWEp3Q3NReExEUmFnekxwZ0drbzhOd3ZEMFdTOFFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODUwOTIyCWZpbGU6bXkxMS1jb21wYW5pb25fMC4xMS4xX3g2NC1zZXR1cC5leGUKQnF4ekIvWlFOTmNkKy9JMWZuUUlLZkF2dUU5cTB0ZndkcnZ5aTg4SUdBQ1VGZSt2b21MQlhlY0JnUms1a01xTDBUZ0pEV0EzSkZDWDZHcWNyc2k0QWc9PQo=",
-      "url": "https://github.com/Gpires94/oracle-companion-feed/releases/download/v0.11.1/my11-companion_0.11.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUbUFLdTlvd1R0ZW9HSnJJNjI3cWVUem95VmI1bFFwL3VmYXBKUS9adWE2dW1ET0tyOGNCWlk4S1JMQlAxcUxMdlM4aXcxL2YrWTNWUmF5cnhBNmNpUCtOQmhEYVA3bkFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODU2NDg1CWZpbGU6bXkxMS1jb21wYW5pb25fMC4xMS4yX3g2NC1zZXR1cC5leGUKRFZSbUhFbDR3Vy9zQ2dwM0Y3MEkyMVBWcXkwVFFJZjNuOGtwTDBYRXVPNUdTUmpQNEwwc09oNzBqclhKOTM1TThQWC8xb0NUMVlEUXNvY1VlN1VjQnc9PQo=",
+      "url": "https://github.com/Gpires94/oracle-companion-feed/releases/download/v0.11.2/my11-companion_0.11.2_x64-setup.exe"
     }
   }
 }
