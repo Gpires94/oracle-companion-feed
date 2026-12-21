@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oracle Companion — v0.11.2</title>
+<title>Oracle Companion — v0.11.3</title>
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #171a1f; color: #e8eaed; font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
@@ -17,22 +17,21 @@
 </head>
 <body>
 <main>
-<h1>Oracle Companion — <span class="tag">v0.11.2</span></h1>
+<h1>Oracle Companion — <span class="tag">v0.11.3</span></h1>
 <p>Ha uma versao nova.</p>
 <div class="notas">Instaladores do **my11 Companion** para Windows, construídos pelo CI a partir do tag deste
 release. É o companheiro do my11: captura os 4 ecrãs de estatísticas do EA FC e entrega-os ao
 teu perfil (ver o README do repositório).
 
-## O que a 0.11.2 traz
+## O que a 0.11.3 traz
 
-**O aviso de actualização vê-se.** Quando há versão nova, o modal abre-se no arranque (podes dizer
-«Mais tarde»); o controlo no rodapé deixou de ser um ícone discreto e passou a uma pastilha
-«Actualização X disponível».
+**O aviso de actualização já não fica preso um dia.** A janela de cache passou de 24 h para **30 min**
+(15 min depois de uma falha transitória); um estado antigo de 24 h é limitado à janela nova no
+primeiro arranque. Uma release que saia pouco depois de um arranque aparece no arranque seguinte.
 
-**O modal só tem «Mais tarde» e «Instalar e reiniciar».** Saiu o botão «Descarregar» que abria a
-página da release; a instalação é feita pela app e, se falhar, o mesmo botão tenta outra vez.
-
-**Texto do my11.** As notas do release deixam de falar em oracle-companion / pipeline Oracle.
+**Inclui a 0.11.2:** o modal de actualização abre-se quando há versão nova, o controlo do rodapé é
+uma pastilha «Actualização X disponível», o modal só tem «Mais tarde» e «Instalar e reiniciar» (sem
+botão de download nem ligação externa) e as notas deixam de falar no nome antigo.
 
 **Inclui a 0.11.1:** a captura automática passou a correr em Rust (fontes janela, UVC e OBS), sem
 PNG/base64 por tique no webview; a janela pode ser suspensa quando minimizada; ecrã parado não gera
@@ -92,15 +91,15 @@ release publicou — não o instales e diz-nos.
 
 ## Este build
 
-- versão: `0.11.2`
-- commit: `⟨hash⟩` (tag `v0.11.2`)
-- run do CI: https://github.com/Gpires94/my11-companion/actions/runs/50801014523
+- versão: `0.11.3`
+- commit: `⟨hash⟩` (tag `v0.11.3`)
+- run do CI: https://github.com/Gpires94/my11-companion/actions/runs/50827869202
 
 SHA-256 dos ficheiros deste release (o mesmo que vai no `SHA256SUMS.txt`):
 
 ```
-⟨hash⟩  my11-companion_0.11.2_x64-setup.exe
-⟨hash⟩  my11-companion_0.11.2_x64_en-US.msi
+⟨hash⟩  my11-companion_0.11.3_x64-setup.exe
+⟨hash⟩  my11-companion_0.11.3_x64_en-US.msi
 ```</div>
 <p class="privado">Os instaladores sao partilhados em privado durante a beta — pede o endereco ao dono.</p>
 <p><a href="https://github.com/Gpires94/my11-companion">repositorio</a></p>
