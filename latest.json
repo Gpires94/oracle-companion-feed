@@ -1,11 +1,11 @@
 {
-  "version": "0.11.3",
-  "notes": "## O que a 0.11.3 traz\n\n**O aviso de actualização já não fica preso um dia.** A janela de cache passou de 24 h para **30 min**\n(15 min depois de uma falha transitória); um estado antigo de 24 h é limitado à janela nova no\nprimeiro arranque. Uma release que saia pouco depois de um arranque aparece no arranque seguinte.\n\n**Inclui a 0.11.2:** o modal de actualização abre-se quando há versão nova, o controlo do rodapé é\numa pastilha «Actualização X disponível», o modal só tem «Mais tarde» e «Instalar e reiniciar» (sem\nbotão de download nem ligação externa) e as notas deixam de falar no nome antigo.\n\n**Inclui a 0.11.1:** a captura automática passou a correr em Rust (fontes janela, UVC e OBS), sem\nPNG/base64 por tique no webview; a janela pode ser suspensa quando minimizada; ecrã parado não gera\neventos nem OCR repetido.",
-  "pub_date": "2026-12-21T15:01:16Z",
+  "version": "0.11.4",
+  "notes": "## O que a 0.11.4 traz\n\n**O modal de actualização abre sempre que entras na app** enquanto houver versão nova: o aviso lido\nfica em cache e volta a mostrar-se em cada arranque dentro da janela (o feed só é pedido uma vez a\ncada 30 min), e ao passar a Porta da Fonte o modal está à frente. «Mais tarde» fecha-o e deixa a\npastilha no rodapé.\n\n**Instalação só pela app:** ficam «Mais tarde» e «Instalar e reiniciar»; não há botão de descarregar\nnem ligação para a página da release. A descrição do my11 está actualizada.\n\n**Inclui a 0.11.3:** a janela do aviso passou de 24 h para 30 min (15 min depois de falha\ntransitória) e um estado antigo de 24 h é limitado à janela nova no primeiro arranque.\n\n**Inclui a 0.11.2:** o aviso do rodapé é uma pastilha «Actualização X disponível» e o modal só tem\ncancelar e instalar.\n\n**Inclui a 0.11.1:** a captura automática passou a correr em Rust (fontes janela, UVC e OBS), sem\nPNG/base64 por tique no webview; a janela pode ser suspensa quando minimizada; ecrã parado não gera\neventos nem OCR repetido.",
+  "pub_date": "2026-12-21T18:42:04Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUbUFLdTlvd1R0ZW1CWWhRV3J6U0ZzQzVZWDFmRVRLZ3FLSUhFZXVsd2xHT28wR0ZmbHFpVmJuN2xkeEpMR1ZTQ0lQK0ZaZFNRd1BEWWZuc0d0aG53SVRMRityWlVxL0FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODY1MjY3CWZpbGU6bXkxMS1jb21wYW5pb25fMC4xMS4zX3g2NC1zZXR1cC5leGUKaFdka3JBVVB4ZGpLa1ZvMC9NcjZ4SHZaclFMNkdoSnByNFZpLzlQZm8vV3VPT09yK2lscjFsY0YwSHcrZEVsd3Fub3hBNnJ0RkZCWTNEM0hpVTJIQXc9PQo=",
-      "url": "https://github.com/Gpires94/oracle-companion-feed/releases/download/v0.11.3/my11-companion_0.11.3_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUbUFLdTlvd1R0ZW54N1JDNlZhcURjeHI0SkNrdEZCYkpENENoV2RIemVxOHF4OFRNdndCNlE4VEVONmJLR2dmYmpSY1o3ZlJpRzNydnowRUVVR3U5NzE2VXBGb2ZCZ3d3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODc4NTE1CWZpbGU6bXkxMS1jb21wYW5pb25fMC4xMS40X3g2NC1zZXR1cC5leGUKWWlFSnU5MzhUVEdoSzBsemVucnlXK29RSHZLQjk2MWd3ei8xbS8zbDhhZkJ5U21EempJMkpLaFdtMzFld29IUjlDakthK1ZVT2RIaTFubGQrbzY2Qnc9PQo=",
+      "url": "https://github.com/Gpires94/oracle-companion-feed/releases/download/v0.11.4/my11-companion_0.11.4_x64-setup.exe"
     }
   }
 }
