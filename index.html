@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oracle Companion — v0.11.4</title>
+<title>Oracle Companion — v0.11.5</title>
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #171a1f; color: #e8eaed; font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
@@ -17,95 +17,41 @@
 </head>
 <body>
 <main>
-<h1>Oracle Companion — <span class="tag">v0.11.4</span></h1>
+<h1>Oracle Companion — <span class="tag">v0.11.5</span></h1>
 <p>Ha uma versao nova.</p>
 <div class="notas">Instaladores do **my11 Companion** para Windows, construídos pelo CI a partir do tag deste
 release. É o companheiro do my11: captura os 4 ecrãs de estatísticas do EA FC e entrega-os ao
 teu perfil (ver o README do repositório).
 
-## O que a 0.11.4 traz
+## O que a 0.11.5 traz
 
-**O modal de actualização abre sempre que entras na app** enquanto houver versão nova: o aviso lido
-fica em cache e volta a mostrar-se em cada arranque dentro da janela (o feed só é pedido uma vez a
-cada 30 min), e ao passar a Porta da Fonte o modal está à frente. «Mais tarde» fecha-o e deixa a
-pastilha no rodapé.
+**O modal fica só com a versão.** Saiu a descrição/notas do release; vê-se apenas
+`Versão 0.11.4 → 0.11.5` e os botões «Mais tarde» / «Instalar e reiniciar».
 
-**Instalação só pela app:** ficam «Mais tarde» e «Instalar e reiniciar»; não há botão de descarregar
-nem ligação para a página da release. A descrição do my11 está actualizada.
+**Inclui a 0.11.4:** o modal abre sempre que entras na app enquanto houver versão nova; o aviso
+lido fica em cache e volta a mostrar-se em cada arranque dentro da janela de 30 min.
 
-**Inclui a 0.11.3:** a janela do aviso passou de 24 h para 30 min (15 min depois de falha
-transitória) e um estado antigo de 24 h é limitado à janela nova no primeiro arranque.
+**Inclui a 0.11.3:** a janela de cache do aviso passou de 24 h para 30 min (15 min após falha
+transitória); um estado antigo de 24 h é limitado à janela nova no primeiro arranque.
 
-**Inclui a 0.11.2:** o aviso do rodapé é uma pastilha «Actualização X disponível» e o modal só tem
-cancelar e instalar.
+**Inclui a 0.11.2:** o aviso do rodapé é uma pastilha «Actualização X disponível»; instalação só
+pela app (sem botão de descarregar nem ligação à página da release); descrição do my11 actualizada.
 
 **Inclui a 0.11.1:** a captura automática passou a correr em Rust (fontes janela, UVC e OBS), sem
 PNG/base64 por tique no webview; a janela pode ser suspensa quando minimizada; ecrã parado não gera
 eventos nem OCR repetido.
 
-## O que está aqui
-
-| ficheiro | instalação |
-|---|---|
-| `my11-companion_&lt;versão&gt;_x64_en-US.msi` | por máquina (`ALLUSERS=1`) — **pede administrador** |
-| `my11-companion_&lt;versão&gt;_x64-setup.exe` | por utilizador (`INSTALLMODE=currentUser`) — **sem UAC** |
-| `SHA256SUMS.txt` | SHA-256 dos dois instaladores |
-
-Precisa de Windows x64 (a app é Tauri e corre no WebView2). Os dois instaladores são o mesmo
-programa; o MSI é o que serve para uma máquina inteira.
-
-**O instalador ficou ~58× mais leve.** Até à 0.7.15 vinha embrulhado o runtime **completo** do WebView2
-(≈275 MB dos 287 MB do ficheiro). A 0.8.0 sai com **4,98 MB** e traz o *bootstrapper*: se a máquina ainda não tiver o
-WebView2, ele é descarregado uma vez durante a instalação — **é o único momento em que a instalação
-precisa de internet**. Windows 11 já o traz de origem, e o Windows 10 tem-no desde o Edge de 2021, pelo
-que na prática quase nenhuma máquina descarrega nada.
-
-Estes três ficheiros são os do sítio dos testers: a **pasta partilhada** (Google Drive, «qualquer pessoa
-com o link», sem conta) em
-&lt;⟨link privado⟩&gt;. É esse link que os testers
-recebem — o release de um repositório privado não responde a quem não tem sessão. A pasta é substituída a
-cada versão, e o guia do tester (`docs/GUIA-DO-TESTER.md`) explica como conferir o `sha256` com o
-manifesto que vive ao lado dos instaladores.
-
-## Antes de instalar: não há publisher verificado
-
-Estes instaladores **não têm assinatura de código**. O Windows vai dizê-lo:
-
-- no UAC e em «Aplicações instaladas» o editor aparece como *Editor desconhecido*;
-- o **SmartScreen** avisa que este ficheiro não é descarregado com frequência.
-
-É esperado — é uma decisão do projecto (não há certificado nesta fase; ver `docs/SETUP.md`
-§«Assinatura de código») — e **não** quer dizer que o ficheiro esteja corrompido. O campo *publisher*
-do instalador diz `gpires94`: é um nome, não é um publisher verificado.
-
-## Verificar o que descarregaste
-
-PowerShell:
-
-```powershell
-Get-FileHash -Algorithm SHA256 .\my11-companion_&lt;versão&gt;_x64-setup.exe
-```
-
-Bash (Git for Windows), numa pasta com os ficheiros e o manifesto:
-
-```bash
-sha256sum -c SHA256SUMS.txt
-```
-
-O valor tem de ser igual ao que está no fim destas notas. Se não for, o ficheiro não é o que este
-release publicou — não o instales e diz-nos.
-
 ## Este build
 
-- versão: `0.11.4`
-- commit: `⟨hash⟩` (tag `v0.11.4`)
-- run do CI: https://github.com/Gpires94/my11-companion/actions/runs/50871233010
+- versão: `0.11.5`
+- commit: `⟨hash⟩` (tag `v0.11.5`)
+- run do CI: https://github.com/Gpires94/my11-companion/actions/runs/51017328712
 
 SHA-256 dos ficheiros deste release (o mesmo que vai no `SHA256SUMS.txt`):
 
 ```
-⟨hash⟩  my11-companion_0.11.4_x64-setup.exe
-⟨hash⟩  my11-companion_0.11.4_x64_en-US.msi
+⟨hash⟩  my11-companion_0.11.5_x64-setup.exe
+⟨hash⟩  my11-companion_0.11.5_x64_en-US.msi
 ```</div>
 <p class="privado">Os instaladores sao partilhados em privado durante a beta — pede o endereco ao dono.</p>
 <p><a href="https://github.com/Gpires94/my11-companion">repositorio</a></p>
